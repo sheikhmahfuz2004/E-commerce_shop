@@ -1,0 +1,137 @@
+
+{% extends 'base/base.html'%}
+{% load static %}
+{% block title %} Login {% endblock%}
+{% block body%}
+
+<main class="auth-layout">
+    <!-- Left Visual Editorial Showcase -->
+    <section class="auth-visual">
+      <div class="auth-visual-top">
+        <a href="index.html" class="brand-logo" aria-label="LUXORA Home">
+          <span class="brand-mark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M5 4V19H19" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/>
+              <circle cx="15" cy="9" r="3" fill="currentColor"/>
+            </svg>
+          </span>
+          <span>LUXORA</span>
+        </a>
+        <a href="index.html" class="back-link">&larr; Back to Store</a>
+      </div>
+
+      <div class="auth-visual-center">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1000&q=85" alt="Nest Couch Scandinavian Sofa" />
+      </div>
+
+      <div class="auth-visual-quote">
+        <span class="quote-kicker">Member Privileges</span>
+        <h2>Curated living spaces, tailored to your home.</h2>
+        <p>Access saved wishlists, track white-glove deliveries, and enjoy early previews of seasonal Scandinavian furniture editions.</p>
+      </div>
+    </section>
+
+    <!-- Right Form Panel -->
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <!-- Mobile Header -->
+        <div class="mobile-brand-bar">
+          <a href="index.html" class="brand-logo">
+            <span class="brand-mark">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M5 4V19H19" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/>
+                <circle cx="15" cy="9" r="3" fill="currentColor"/>
+              </svg>
+            </span>
+            <span>LUXORA</span>
+          </a>
+          <a href="index.html" class="back-link">Store &rarr;</a>
+        </div>
+
+        <!-- Mode Switch Tabs -->
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tabSignIn" data-mode="signin">Sign In</button>
+          <button type="button" class="auth-tab" id="tabRegister" data-mode="register">Create Account</button>
+        </div>
+
+        <div class="auth-header">
+          <h1 id="authHeading">Welcome back</h1>
+          <p id="authSubtext">Enter your credentials to access your LUXORA account.</p>
+        </div>
+
+        <!-- Form -->
+        <form id="authForm" novalidate>
+          <!-- Full Name (Visible in Register Mode only) -->
+          <div class="form-group hidden" id="nameFieldGroup">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="e.g. Elena Vance" autocomplete="name" />
+          </div>
+
+          <div class="form-group">
+            <label for="emailInput">Email Address</label>
+            <input type="email" id="emailInput" placeholder="name@example.com" autocomplete="email" required />
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="passwordInput">Password</label>
+              <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
+            </div>
+            <div class="password-wrapper">
+              <input type="password" id="passwordInput" placeholder="••••••••" autocomplete="current-password" required />
+              <button type="button" class="toggle-pw-btn" id="togglePassword" aria-label="Show or hide password">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-options" id="rememberRow">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" checked />
+              <span>Keep me signed in for 30 days</span>
+            </label>
+          </div>
+
+          <div class="form-error" id="formError" role="alert"></div>
+
+          <button type="submit" class="btn-sage btn-full" id="submitBtn">Sign In</button>
+        </form>
+
+        <div class="divider">
+          <span>or continue with</span>
+        </div>
+
+        <div class="social-auth-row">
+          <button type="button" class="btn-social" onclick="socialLogin('Google')">
+            <svg width="16" height="16" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+            </svg>
+            <span>Google</span>
+          </button>
+
+          <button type="button" class="btn-social" onclick="socialLogin('Apple')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+            </svg>
+            <span>Apple</span>
+          </button>
+        </div>
+
+        <p class="auth-footer-note">
+          By continuing, you agree to LUXORA Studio’s <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="authToast">Signed in successfully</div>
+
+{% endblock%}
+

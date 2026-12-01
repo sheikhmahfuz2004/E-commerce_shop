@@ -1,0 +1,96 @@
+{% extends 'base/base.html'%}
+{% load static %}
+{% block title %} product {% endblock%}
+{% block body %}
+
+<!-- ================= SHOP / CATALOG PRODUCTS SECTION ================= -->
+<section class="shop-catalog-section">
+  <div class="container">
+    <!-- Top Catalog Header & Breadcrumb -->
+    <div class="catalog-top-bar">
+      <div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span id="activeCategoryCrumb">All Products</span>
+        </nav>
+        <h1 class="catalog-heading">Curated Collection</h1>
+      </div>
+      <p class="catalog-result-count" id="resultCountText">Showing 8 of 8 pieces</p>
+    </div>
+
+    <!-- Filter & Sort Toolbar -->
+    <div class="catalog-toolbar">
+      <!-- Category Pills -->
+      <div class="category-pills" id="categoryFilterRow" role="tablist">
+        <button type="button" class="cat-pill active" data-category="All">All</button>
+        <button type="button" class="cat-pill" data-category="Furniture">Furniture</button>
+        <button type="button" class="cat-pill" data-category="Lighting">Lighting</button>
+        <button type="button" class="cat-pill" data-category="Decor">Decor</button>
+        <button type="button" class="cat-pill" data-category="Sale">On Sale</button>
+      </div>
+
+      <!-- Search & Sort Controls -->
+      <div class="toolbar-controls">
+        <div class="catalog-search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="catalogSearchInput" placeholder="Filter by name..." />
+        </div>
+
+        <select id="catalogSortSelect" class="catalog-select" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="newest">Sort: Newest</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Main Products Grid -->
+    <div class="product-grid" id="catalogProductGrid"></div>
+
+    <!-- Empty State (Hidden by default) -->
+    <div class="catalog-empty hidden" id="catalogEmptyState">
+      <p>No pieces matched your current filter selection.</p>
+      <button type="button" class="btn-outline" id="resetFiltersBtn">Reset Filters</button>
+    </div>
+
+    <!-- Pagination -->
+    <div class="catalog-pagination" id="catalogPagination">
+      <button type="button" class="page-btn active" data-page="1">1</button>
+      <button type="button" class="page-btn" data-page="2">2</button>
+      <button type="button" class="page-btn" id="nextPageBtn" aria-label="Next Page">&rarr;</button>
+    </div>
+  </div>
+</section>
+
+<!-- Quick View Modal -->
+<div class="modal-backdrop" id="catalogQuickModal">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="catalogModalClose" aria-label="Close modal">&times;</button>
+    <div class="modal-img">
+      <img id="cModalImg" src="" alt="" />
+    </div>
+    <div class="modal-info">
+      <span class="hero-kicker" id="cModalCat">Category</span>
+      <h3 id="cModalTitle">Product Title</h3>
+      <div class="modal-price" id="cModalPrice">$0.00</div>
+      <p id="cModalDesc">Product details.</p>
+      <div class="modal-btn-row">
+        <button type="button" class="btn-sage" id="cModalAddBtn">Add to Cart</button>
+        <a href="product.html" class="btn-outline">Full Details</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="catalogToast">Added to cart</div>
+
+
+
+{% endblock%}
+

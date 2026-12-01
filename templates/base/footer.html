@@ -1,0 +1,134 @@
+ <!-- ================= FOOTER ================= -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-top-bar">
+        <nav class="footer-top-links">
+          <a href="#">Home</a>
+          <a href="#categories">Collections</a>
+          <a href="#new-arrivals">New Arrivals</a>
+          <a href="#featured">Best Sellers</a>
+          <a href="#journal">Journal</a>
+        </nav>
+        <div class="social-links" aria-label="Social Media">
+          <a href="#" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+            </svg>
+          </a>
+          <a href="#" aria-label="Pinterest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 20l4-9"></path>
+              <path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75-1.554 3.75-4a5 5 0 1 0-9.7 1.7"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-main-grid">
+        <div class="footer-brand-col">
+          <a href="#" class="brand-logo">
+            <span class="brand-mark">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M5 4V19H19" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/>
+                <circle cx="15" cy="9" r="3" fill="currentColor"/>
+              </svg>
+            </span>
+            <span>LUXORA</span>
+          </a>
+          <p>Architectural furniture and artisanal home objects crafted with honest materials, calm proportions, and enduring warmth.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Studio</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Showrooms</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press Kit</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#">Shipping &amp; Delivery</a></li>
+            <li><a href="#">Returns &amp; Exchanges</a></li>
+            <li><a href="#">5-Year Warranty</a></li>
+            <li><a href="#">Care &amp; Maintenance</a></li>
+            <li><a href="#">Trade Program</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul>
+            <li>Bredgade 45, 1260 Copenhagen</li>
+            <li>hello@luxora-studio.com</li>
+            <li>+45 33 14 82 90</li>
+            <li>Mon – Sat: 10:00 – 18:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 LUXORA Studio. All rights reserved.</span>
+        <div class="payment-badges">
+          <span class="pay-badge">VISA</span>
+          <span class="pay-badge">MASTERCARD</span>
+          <span class="pay-badge">AMEX</span>
+          <span class="pay-badge">APPLE PAY</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <h3>Shopping Cart</h3>
+      <button class="icon-btn" id="cartClose" aria-label="Close Cart">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0.00</span>
+      </div>
+      <button class="btn-sage" style="width: 100%; justify-content: center;" onclick="checkoutNotice()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ================= QUICK VIEW MODAL ================= -->
+  <div class="modal-backdrop" id="quickViewModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-img">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-info">
+        <span class="hero-kicker" id="modalCat">Category</span>
+        <h3 id="modalTitle">Product Title</h3>
+        <div class="modal-price" id="modalPrice">$0.00</div>
+        <p id="modalDesc">Product details.</p>
+        <button class="btn-sage" id="modalAddBtn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Added to cart</div>
